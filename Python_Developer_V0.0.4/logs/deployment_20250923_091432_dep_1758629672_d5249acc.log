@@ -1,0 +1,26 @@
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Tipo: remoto
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_7gwqpinc
+2025-09-23 09:14:32 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git (rama: main)
+2025-09-23 09:14:35 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-23 09:14:35 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-23 09:14:52 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 1[0m
+2025-09-23 09:14:52 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-23 09:14:52 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: remoto
+2025-09-23 09:14:52 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'remoto', 'ruta': 'C:/Users/Carla/Remote_Deploy/Deploy_2', 'host': '192.168.0.92', 'puerto': 22, 'usuario': 'Carla', 'password': '123'}
+2025-09-23 09:14:52 - deployment.dep_1758629672_d5249acc - WARNING - [UnifiedLogger.py:67] - ⚠️ Unknown deployment type 'remoto', using workflow
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 0.72 segundos[0m
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 20.90 segundos
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758629672_d5249acc
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] -    • Duración: 20.90s
+2025-09-23 09:14:53 - deployment.dep_1758629672_d5249acc - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

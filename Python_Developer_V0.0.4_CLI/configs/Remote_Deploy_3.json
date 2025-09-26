@@ -1,0 +1,24 @@
+{
+    "repo": "https://github.com/high-quality-software/hqs-shazam-erp.git",
+    "sln_file": "src/HQS.Shazam.ERP/HQS.Shazam.ERP.sln",
+    "branch": "main",
+    "build_tool": "dotnet",
+    "clean_build": true,
+    "timeout": 300,
+    "destino": {
+        "tipo": "remoto"
+    },
+    "remoto": {
+        "usuario": "franco",
+        "host": "192.168.0.97",
+        "puerto": 22,
+        "ruta_destino": "/home/franco/Remote_Deploy/Deploy_3",
+        "password": "franco4651"
+    },
+    "exclude_patterns": [
+        "*.pdb",
+        "*.xml",
+        "*.log",
+        "appsettings.Development.json"
+    ]
+}

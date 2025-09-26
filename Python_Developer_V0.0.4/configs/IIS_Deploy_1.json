@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/high-quality-software/hqs-shazam-erp.git",
+  "sln_file": "src/HQS.Shazam.ERP/HQS.Shazam.ERP.sln",
+  "branch": "main",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "iis"
+  },
+  "iis_site_name": "HQS-Shazam-ERP",
+  "iis_port": 8080,
+  "iis_app_pool": "HQS-Shazam-ERP_pool",
+  "iis_version": "1.0",
+  "exclude_patterns": [
+    "*.pdb",
+    "*.xml",
+    "*.log",
+    "appsettings.Development.json"
+  ]
+}

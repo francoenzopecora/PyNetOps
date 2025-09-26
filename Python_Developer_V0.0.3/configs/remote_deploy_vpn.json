@@ -1,0 +1,19 @@
+{
+  "repo": "https://github.com/cake-build/example.git",
+  "sln_file": "src/Example.sln",
+  "branch": "master",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "remoto"
+  },
+  "remoto": {
+    "usuario": "gianl",
+    "host": "25.47.89.6",
+    "puerto": 22,
+    "ruta_destino": "C:/Users/gianl/source/Phyton_Deployer/Python_Developer_V0.0.2/deploy",
+    "password": "1911"
+  },
+  "exclude_patterns": ["*.pdb", "*.xml", "appsettings.Development.json"]
+}

@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/high-quality-software/jbl-intranet.git",
+  "sln_file": "src/JBL.Intranet/JBL.Intranet.sln",
+  "branch": "main",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "local",
+    "ruta": "./deploy/Deploy_1"
+  },
+  "exclude_patterns": [
+    "*.pdb",
+    "*.xml",
+    "*.log"
+  ]
+}

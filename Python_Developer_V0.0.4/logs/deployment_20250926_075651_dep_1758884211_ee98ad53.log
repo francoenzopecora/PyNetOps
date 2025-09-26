@@ -1,0 +1,17 @@
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Tipo: iis
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_feoss2bv
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - ERROR - [UnifiedLogger.py:70] - ❌ build_solutions retornó None - build falló
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - ERROR - [UnifiedLogger.py:70] - ❌ Deployment falló después de 0.01 segundos
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758884211_ee98ad53
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] -    • Duración: 0.01s
+2025-09-26 07:56:51 - deployment.dep_1758884211_ee98ad53 - INFO - [UnifiedLogger.py:60] -    • Resultado: ❌ FALLO

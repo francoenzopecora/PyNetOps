@@ -1,0 +1,19 @@
+{
+ "repo": "https://github.com/high-quality-software/jbl-intranet.git",
+  "sln_file": "src/JBL.Intranet/JBL.Intranet.sln",
+  "branch": "main",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "remoto"
+  },
+  "remoto": {
+    "usuario": "Carla",
+    "host": "192.168.0.92",
+    "puerto": 22,
+    "ruta_destino": "C:/Users/Carla/Remote_Deploy/Deploy_1",
+    "password": "123"
+  },
+  "exclude_patterns": ["*.pdb", "*.xml", "appsettings.Development.json"]
+}

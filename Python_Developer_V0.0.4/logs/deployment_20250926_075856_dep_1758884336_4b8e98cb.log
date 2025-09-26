@@ -1,0 +1,31 @@
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Iniciando deployment: temp_local_1758884318789
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Nombre: temp_local_1758884318789
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Tipo: local
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Destino local: ./deploy/temp
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_wlbpl76_
+2025-09-26 07:58:56 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git (rama: main)
+2025-09-26 07:58:58 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-26 07:58:58 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 1[0m
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: local
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'local', 'ruta': './deploy/temp', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 🔄 Using versioned local deployment to: ./deploy/temp
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 🔄 Using direct versioned deployment for local target
+2025-09-26 07:59:05 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 📁 Created versioned deployment directory: ./deploy/temp\1.0
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 📂 Copied 475 files from C:\Users\franc\AppData\Local\Temp\deployer_JBL-logistica_1758884341
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Versioned deployment completed: 475 files in ./deploy/temp\1.0[0m
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 0.80 segundos[0m
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 9.73 segundos
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758884336_4b8e98cb
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] -    • Duración: 9.73s
+2025-09-26 07:59:06 - deployment.dep_1758884336_4b8e98cb - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

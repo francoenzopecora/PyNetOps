@@ -1,0 +1,43 @@
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Tipo: github
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_e_rn2mpz
+2025-09-26 07:38:17 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git (rama: main)
+2025-09-26 07:38:20 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-26 07:38:20 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 1[0m
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: github
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'github', 'project_name': 'HQS-Shazam-ERP', 'add_timestamp': True, 'ruta': '', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔄 Using GitHub deployment
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔍 DEBUG: deployment_details keys: ['deployment_id', 'config', 'original_config', 'remoto', 'build_time']
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔍 DEBUG: deployment_details content: {'deployment_id': 'deploy_20250926_073815_226169b5', 'config': DeployConfig(name='web_deployment', deploy_type='github', build_config={'tool': 'dotnet', 'command': 'publish', 'configuration': 'Release', 'clean': True, 'platform': 'Any CPU', 'runtime': None, 'self_contained': False, 'framework': None, 'output': None}, deploy_target={'tipo': 'github', 'project_name': 'HQS-Shazam-ERP', 'add_timestamp': True, 'ruta': '', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}, repo='https://github.com/high-quality-software/hqs-shazam-erp.git', branch='main', local_source_path=None, sln_files=['src/HQS.Shazam.ERP/HQS.Shazam.ERP.sln'], exclude_patterns=[], destino={'tipo': 'github', 'project_name': 'HQS-Shazam-ERP', 'add_timestamp': True, 'ruta': '', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}, iis_config={}), 'original_config': {'deployment_id': 'deploy_20250926_073815_226169b5', 'type': 'github', 'config_name': 'web_deployment', 'source_repo': 'https://github.com/high-quality-software/hqs-shazam-erp.git', 'branch': 'main', 'sln_file': 'src/HQS.Shazam.ERP/HQS.Shazam.ERP.sln', 'build_tool': 'dotnet', 'clean_build': True, 'timeout': 300, 'exclude_patterns': [], 'destination': {'tipo': 'github', 'project_name': 'HQS-Shazam-ERP', 'add_timestamp': True}, 'remoto': {'repo_dest': 'git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git', 'branch_dest': 'main-2'}, 'ssh': {}, 'enable_logging': True, 'timestamp': '2025-09-26T07:38:15.389039'}, 'remoto': {'repo_dest': 'git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git', 'branch_dest': 'main-2'}, 'build_time': 12.71546459197998}
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔍 DEBUG: remoto_config: {'repo_dest': 'git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git', 'branch_dest': 'main-2'}
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🚀 GitHub deployment to repository: git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🌿 Target branch: main-2
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📁 Created temporary Git directory: C:\Users\franc\AppData\Local\Temp\git_deploy_90s7ahn3
+2025-09-26 07:38:32 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📥 Cloning repository: git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git
+2025-09-26 07:38:37 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - ✅ Repository cloned successfully to branch main-2
+2025-09-26 07:38:37 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📁 Project name extracted: hqs-shazam-erp
+2025-09-26 07:38:37 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🔢 Next version: V-1.2
+2025-09-26 07:38:37 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📁 Created versioned directory: C:\Users\franc\AppData\Local\Temp\git_deploy_90s7ahn3\hqs-shazam-erp\V-1.2
+2025-09-26 07:38:37 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📂 Copied 101 files from C:\Users\franc\AppData\Local\Temp\deployer_HQS.Shazam.ERP_1758883102 to hqs-shazam-erp/V-1.2
+2025-09-26 07:38:38 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📝 Adding files to Git...
+2025-09-26 07:38:38 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 💾 Committing changes: Deploy: 101 files updated - 2025-09-26 07:38:38
+2025-09-26 07:38:38 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 🚀 Pushing to remote branch: main-2
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Successfully pushed 101 files to main-2[0m
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ GitHub deployment completed: 101 files pushed to git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git:main-2[0m
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 10.56 segundos[0m
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 25.91 segundos
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758883097_bd4c6962
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] -    • Duración: 25.91s
+2025-09-26 07:38:43 - deployment.dep_1758883097_bd4c6962 - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

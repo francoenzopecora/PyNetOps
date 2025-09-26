@@ -1,0 +1,52 @@
+prerequisitos:
+
+Python 12+.
+
+git instalado y configurado a una cuenta.
+
+https://dotnet.microsoft.com/es-es/download/dotnet/thank-you/sdk-9.0.304-windows-x64-installer (recomendado se puede usar la 8.0, la 9 es recomendada para largo compatibiliadad)
+
+Crear un enviroment(python -m venv venv)
+Activar enviroment (.\env-dev\Scripts\Activate.ps1)
+
+pip install -r requirements.txt (verificar estar dentro del enviroment)
+
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+
+git config --system core.longpaths true
+
+configurar los json.
+
+Openssh instalado y funcionando en ambso equipos para el remoto.
+
+Ejemplos de uso:
+  python Python_Deployer_V4.py configs/config.json
+
+  python Python_Deployer_V4.py configs/config1.json configs/config2.json --log deployment.log
+Remoto Windows:
+  python Python_Deployer_V4.py repo=git@github.com:high-quality-software/jbl-modulo-logistica.git sln=src/JBL-logistica/JBL-logistica.sln branch=diseño-experimental-logistica tipo=remoto ruta_destino=C:/Users/Carla/Remote_Deploy/Deploy_2_CLI puerto=22 host=192.168.0.92 password=123 usuario=Carla
+
+Remoto Linux:
+  python Python_Deployer_V4.py repo=git@github.com:high-quality-software/jbl-modulo-logistica.git sln=src/JBL-logistica/JBL-logistica.sln branch=diseño-experimental-logistica tipo=remoto ruta_destino=/home/franco/Remote_Deploy/Deploy_2 puerto=22 host=192.168.0.97 password=franco4651 usuario=franco
+
+Local:
+  python Python_Deployer_V4.py repo=git@github.com:high-quality-software/jbl-modulo-logistica.git sln=src/JBL-logistica/JBL-logistica.sln branch=diseño-experimental-logistica tipo=local ruta=./deploy/Deploy_2_CLI
+
+Github:
+  python Python_Deployer_V4.py repo=git@github.com:high-quality-software/jbl-modulo-logistica.git sln=src/JBL-logistica/JBL-logistica.sln branch=diseño-experimental-logistica tipo=github repo_dest=git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git branch_dest=master 
+
+
+
+Recomendación:Utilizar simepre constraseñas SSH. El proceso corre en segundo plano y si se utiliza HTTPS se piden credenciales que en la UI no aparecen.
+Las constraseñas SSH automatizan el proceso de autenticación y verificacion de usuarios.
+
+
+
+
+
+
+
+
+
+
+

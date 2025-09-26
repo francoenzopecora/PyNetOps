@@ -1,0 +1,20 @@
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Tipo: local
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Rama: diseño-experimental-logistica
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Destino local: ./deploy/Deploy_2_Botin
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_e2n25rcc
+2025-09-25 19:30:47 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git (rama: diseño-experimental-logistica)
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - ERROR - [UnifiedLogger.py:70] - ❌ Falló la clonación del repositorio
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - ERROR - [UnifiedLogger.py:70] - ❌ Deployment falló después de 2.47 segundos
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758839447_3184e505
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] -    • Duración: 2.47s
+2025-09-25 19:30:50 - deployment.dep_1758839447_3184e505 - INFO - [UnifiedLogger.py:60] -    • Resultado: ❌ FALLO

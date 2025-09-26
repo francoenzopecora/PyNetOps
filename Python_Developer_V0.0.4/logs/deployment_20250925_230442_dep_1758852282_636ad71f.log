@@ -1,0 +1,15 @@
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Tipo: iis
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_3raj1nv4
+2025-09-25 23:04:42 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git (rama: main)
+2025-09-25 23:04:45 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-25 23:04:45 - deployment.dep_1758852282_636ad71f - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...

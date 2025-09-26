@@ -1,0 +1,22 @@
+{
+    "repo": "git@github.com:high-quality-software/jbl-modulo-logistica.git",
+    "branch": "main",
+    "build_tool": "dotnet",
+    "clean_build": true,
+    "timeout": 300,
+    "exclude_patterns": [
+        "*.pdb",
+        "*.xml",
+        "appsettings.Development.json"
+    ],
+    "destino": {
+        "tipo": "remoto"
+    },
+    "remoto": {
+        "host": "192.168.0.92",
+        "usuario": "Carla",
+        "puerto": 22,
+        "password": "123",
+        "ruta_destino": "C:/Users/Carla/Remote_Deploy/Deploy_2"
+    }
+}

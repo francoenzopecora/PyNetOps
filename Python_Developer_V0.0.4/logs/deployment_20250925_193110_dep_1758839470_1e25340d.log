@@ -1,0 +1,31 @@
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Tipo: local
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Destino local: ./deploy/Deploy_3
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer__28f8g1e
+2025-09-25 19:31:10 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: https://github.com/high-quality-software/hqs-shazam-erp.git (rama: main)
+2025-09-25 19:31:13 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-25 19:31:13 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 1[0m
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: local
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'local', 'ruta': './deploy/Deploy_3', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 🔄 Using versioned local deployment to: ./deploy/Deploy_3
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 🔄 Using direct versioned deployment for local target
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 📁 Created versioned deployment directory: ./deploy/Deploy_3\1.0
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 📂 Copied 100 files from C:\Users\franc\AppData\Local\Temp\deployer_HQS.Shazam.ERP_1758839478
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Versioned deployment completed: 100 files in ./deploy/Deploy_3\1.0[0m
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 0.16 segundos[0m
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 20.93 segundos
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758839470_1e25340d
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] -    • Duración: 20.93s
+2025-09-25 19:31:31 - deployment.dep_1758839470_1e25340d - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

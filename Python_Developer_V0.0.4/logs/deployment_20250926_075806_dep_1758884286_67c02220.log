@@ -1,0 +1,35 @@
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Tipo: iis
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_ffsujuxa
+2025-09-26 07:58:06 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: git@github.com:high-quality-software/jbl-modulo-logistica.git (rama: main)
+2025-09-26 07:58:09 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-26 07:58:09 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 1[0m
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: iis
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'iis', 'ruta': '', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🔄 Using IIS deployment
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 📁 IIS Project name extracted: jbl-modulo-logistica
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🌐 IIS Site: jbl-modulo-logistica
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🔌 IIS Port: 8080
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🔢 IIS Version: 1.0
+2025-09-26 07:58:19 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🚀 Deploying C:\Users\franc\AppData\Local\Temp\deployer_JBL-logistica_1758884291 to IIS...
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - ✅ Successfully deployed C:\Users\franc\AppData\Local\Temp\deployer_JBL-logistica_1758884291 to IIS
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 📁 Deployed to: C:\inetpub\wwwroot\jbl-modulo-logistica\1.1
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 🌐 Site URL: http://localhost:8083
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ IIS deployment completed: 1 directories deployed to jbl-modulo-logistica[0m
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 5.46 segundos[0m
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 18.49 segundos
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758884286_67c02220
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] -    • Duración: 18.49s
+2025-09-26 07:58:24 - deployment.dep_1758884286_67c02220 - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

@@ -1,0 +1,13 @@
+{
+  "repo": "https://github.com/cake-build/example.git",
+  "sln_file": "src/Example.sln",
+  "branch": "master",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "local",
+    "ruta": "./deploy/cake-example"
+  },
+  "exclude_patterns": ["*.pdb", "*.xml", "*.log", "bin/*", "obj/*"]
+}

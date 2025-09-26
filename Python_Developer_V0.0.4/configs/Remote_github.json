@@ -1,0 +1,17 @@
+{
+    "repo": "https://github.com/high-quality-software/hqs-shazam-erp.git",
+    "sln_file": "src/HQS.Shazam.ERP/HQS.Shazam.ERP.sln",
+    "branch": "main",
+    "build_tool": "dotnet",
+    "clean_build": true,
+    "timeout": 300,
+    "destino": {
+        "tipo": "github",
+        "project_name": "HQS-Shazam-ERP",
+        "add_timestamp": true
+    },
+    "remoto": {
+        "repo_dest": "git@github.com:francoenzopecora/Phyton-Deployer-Deploys.git",
+        "branch_dest": "main-2"
+    }
+}

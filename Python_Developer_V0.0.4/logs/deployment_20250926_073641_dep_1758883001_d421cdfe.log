@@ -1,0 +1,32 @@
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Iniciando deployment: web_deployment
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - ============================================================
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - === CONFIGURACIÓN DE DEPLOYMENT ===
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Nombre: web_deployment
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Tipo: local
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Repositorio: https://github.com/high-quality-software/jbl-intranet.git
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Rama: main
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Herramienta de build: dotnet
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Configuración: Release
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Clean build: True
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Destino local: ./deploy/Deploy_1
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - ====================================
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - Usando directorio temporal: C:\Users\franc\AppData\Local\Temp\deployer_o5k7p9wg
+2025-09-26 07:36:41 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📥 Clonando repositorio: https://github.com/high-quality-software/jbl-intranet.git (rama: main)
+2025-09-26 07:36:44 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Repositorio clonado exitosamente[0m
+2025-09-26 07:36:44 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 🔨 Iniciando proceso de build...
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Build completado. Directorios de salida: 2[0m
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 🚀 Iniciando fase de despliegue...
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 🔄 Detected deployment type: local
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📍 Destination config: {'tipo': 'local', 'ruta': './deploy/Deploy_1', 'host': None, 'puerto': 22, 'usuario': None, 'password': None}
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 🔄 Using versioned local deployment to: ./deploy/Deploy_1
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 🔄 Using direct versioned deployment for local target
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📁 Created versioned deployment directory: ./deploy/Deploy_1\1.0
+2025-09-26 07:37:04 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📂 Copied 198 files from C:\Users\franc\AppData\Local\Temp\deployer_JBL - Backup.Intranet.Web_1758883009
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📂 Copied 199 files from C:\Users\franc\AppData\Local\Temp\deployer_JBL.Intranet.Web_1758883019
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Versioned deployment completed: 397 files in ./deploy/Deploy_1\1.0[0m
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:64] - [32m✅ ✅ Fase de despliegue completada en 0.66 segundos[0m
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - ✅ Deployment completado exitosamente en 24.14 segundos
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] - 📊 Resumen del deployment:
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] -    • ID: dep_1758883001_d421cdfe
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] -    • Duración: 24.14s
+2025-09-26 07:37:05 - deployment.dep_1758883001_d421cdfe - INFO - [UnifiedLogger.py:60] -    • Resultado: ✅ ÉXITO

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Deployer Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 flex-shrink-0 flex flex-col">
+            <div class="p-4 border-b border-slate-700">
+                <h1 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fas fa-rocket"></i>
+                    <span>PyNetOps</span>
+                </h1>
+                <p class="text-sm text-slate-300">v4.12.0</p>
+            </div>
+
+            <nav class="flex-grow p-2 mt-4">
+                <a href="#" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-md text-slate-300 mb-1" data-page="dashboard">
+                    <i class="fas fa-th-large w-5 text-center"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-md text-slate-300 mb-1" data-page="iis">
+                    <i class="fas fa-server w-5 text-center"></i>
+                    <span>Gestión de IIS</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-md text-slate-300 mb-1" data-page="deployments">
+                    <i class="fas fa-code-branch w-5 text-center"></i>
+                    <span>Despliegues</span>
+                </a>
+                <a href="#" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-md text-slate-300 mb-1" data-page="configurations">
+                    <i class="fas fa-cog w-5 text-center"></i>
+                    <span>Aplicaciones</span>
+                </a>
+            </nav>
+            <div class="p-4 mt-auto border-t border-slate-700">
+                 <button id="newDeployBtn" class="w-full btn-primary text-white font-semibold py-3 px-4 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-plus"></i>
+                    <span>Nuevo Despliegue</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow p-6 overflow-y-auto">
+            
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page-content active" style="display: block;">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Dashboard</h2>
+                        <p class="text-slate-600">Resumen del estado de sus despliegues y servicios</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
+                    <div class="card stat-card p-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-sm font-medium text-slate-500">Despliegues Totales</h3>
+                                <p class="text-3xl font-bold text-slate-900 mt-1">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-lg">
+                                <i class="fas fa-code-branch text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2"><i class="fas fa-arrow-up text-green-500"></i> 12% desde el mes pasado</p>
+                    </div>
+                    
+                    <div class="card stat-card p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-sm font-medium text-slate-500">Éxitos (Últ. 24h)</h3>
+                                <p class="text-3xl font-bold text-green-600 mt-1">0</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2"><i class="fas fa-arrow-up text-green-500"></i> 20% desde ayer</p>
+                    </div>
+                    
+                    <div class="card stat-card p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-sm font-medium text-slate-500">Fallos (Últ. 24h)</h3>
+                                <p class="text-3xl font-bold text-red-600 mt-1">0</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-lg">
+                                <i class="fas fa-exclamation-circle text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2"><i class="fas fa-arrow-down text-green-500"></i> 75% menos que ayer</p>
+                    </div>
+                    
+                    <div class="card stat-card p-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-sm font-medium text-slate-500">Sitios IIS Activos</h3>
+                                <p class="text-3xl font-bold text-slate-900 mt-1">0 / 0</p>
+                            </div>
+                            <div class="bg-indigo-100 p-3 rounded-lg">
+                                <i class="fas fa-server text-indigo-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">0 sitios inactivos requieren atención</p>
+                    </div>
+                </div>
+
+    <!-- Site Versioning Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" id="siteVersionModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Gestionar Versión de Sitio</h3>
+                <button id="closeSiteVersionModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Sitio IIS</label>
+                    <input type="text" id="svmSiteName" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-slate-100" readonly>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Versión Actual</label>
+                    <input type="text" id="svmCurrentVersion" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-slate-100" readonly>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Seleccionar Nueva Versión</label>
+                    <select id="svmNewVersion" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
+                    <p id="svmNoVersions" class="text-sm text-slate-500 mt-2 hidden">No se encontraron versiones en C:\\inetpub\\wwwroot\\&lt;proyecto&gt;.</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="svmCancelBtn" class="px-4 py-2 text-slate-600 bg-slate-200 rounded-lg hover:bg-slate-300">Cancelar</button>
+                <button id="svmApplyBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Aplicar Cambio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Confirmation Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" id="confirmModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Confirmar</h3>
+                <button id="closeConfirmModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <p id="confirmModalText" class="text-slate-700 whitespace-pre-line"></p>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelConfirmBtn" class="px-4 py-2 text-slate-600 bg-slate-200 rounded-lg hover:bg-slate-300">
+                    Cancelar
+                </button>
+                <button id="acceptConfirmBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+                    <div class="card p-5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-slate-900">Historial de Despliegues (Últimos 7 Días)</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-3">Rendimiento de despliegues exitosos y fallidos en la última semana</p>
+                        <div class="chart-container h-72">
+                            <canvas id="deploymentsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-slate-900">Actividad Reciente</h3>
+                            <button onclick="clearRecentActivity()" class="text-sm text-red-600 hover:text-red-800 flex items-center gap-1">
+                                <i class="fas fa-trash text-xs"></i>
+                                <span>Limpiar</span>
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-3">Últimas acciones realizadas en el sistema</p>
+                        <div class="max-h-72 overflow-y-auto">
+                            <ul id="recentActivityList" class="space-y-4">
+                                <!-- Activity items will be injected here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="card p-5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-slate-900">Estado de IIS</h3>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Estable</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 text-center mb-3">
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <div id="iisActiveCount" class="text-2xl font-bold text-slate-900">0</div>
+                                <div class="text-sm text-slate-500">Activos</div>
+                            </div>
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <div id="iisStoppedCount" class="text-2xl font-bold text-slate-900">0</div>
+                                <div class="text-sm text-slate-500">Detenidos</div>
+                            </div>
+                            <div class="p-3 bg-slate-100 rounded-lg">
+                                <div id="iisStartingCount" class="text-2xl font-bold text-slate-900">0</div>
+                                <div class="text-sm text-slate-500">Iniciando</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-slate-200 rounded-full h-2">
+                                <div id="iisCapacityBar" class="bg-green-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <span id="iisCapacityText" class="text-sm text-slate-500">0% de capacidad</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-slate-900">Uso de Recursos</h3>
+                           
+                        </div>
+                        <div id="resourceUsageContainer">
+                            <div class="mb-3">
+                                <div class="flex justify-between text-sm text-slate-500 mb-1">
+                                    <span>CPU</span>
+                                    <span id="cpuPercentText">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2">
+                                    <div id="cpuBar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="flex justify-between text-sm text-slate-500 mb-1">
+                                    <span>Memoria</span>
+                                    <span id="memPercentText">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2">
+                                    <div id="memBar" class="bg-purple-600 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm text-slate-500 mb-1">
+                                    <span>Disco</span>
+                                    <span id="diskPercentText">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2">
+                                    <div id="diskBar" class="bg-green-600 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IIS Management Page -->
+            <div id="iis" class="page-content">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Gestión de IIS</h2>
+                        <p class="text-slate-600">Administre sus sitios web y pools de aplicaciones de IIS</p>
+                    </div>
+                   
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+                    <div class="card p-5 lg:col-span-1">
+                        <h3 class="text-lg font-semibold text-slate-900 mb-4">Estado de Sitios</h3>
+                        <p class="text-sm text-slate-500 mb-4">Distribución de sitios por estado</p>
+                        <div class="chart-container h-56">
+                            <canvas id="iisStatusChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-5 lg:col-span-2">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-slate-900">Sitios Web</h3>
+                           
+                        </div>
+                        <div class="overflow-x-auto rounded-lg shadow">
+                            <table class="w-full text-sm text-left text-slate-500">
+                                <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                    <tr>
+                                        <th scope="col" class="px-5 py-2">Nombre <span class="text-xs font-normal lowercase text-slate-500">(doble clic para inspeccionar)</span></th>
+                                        <th scope="col" class="px-5 py-2">Estado</th>
+                                        <th scope="col" class="px-5 py-2">App Pool</th>
+                                        <th scope="col" class="px-5 py-2">Versión</th>
+                                        <th scope="col" class="px-5 py-2 text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="iisSitesTable">
+                                    <!-- IIS sites will be injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span id="iisSitesInfo" class="text-sm text-slate-500">Mostrando 0 de 0 resultados</span>
+                            <div id="iisSitesPagination" class="flex gap-2 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-slate-900">Pools de Aplicaciones</h3>
+                       
+                    </div>
+                    <div class="overflow-x-auto rounded-lg shadow">
+                        <table class="w-full text-sm text-left text-slate-500">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                <tr>
+                                    <th scope="col" class="px-5 py-2">Nombre</th>
+                                    <th scope="col" class="px-5 py-2">Estado</th>
+                                    <th scope="col" class="px-5 py-2">Versión .NET</th>
+                                    <th scope="col" class="px-5 py-2">Modo</th>
+                                    <th scope="col" class="px-5 py-2">Sitios</th>
+                                </tr>
+                            </thead>
+                            <tbody id="iisPoolsTable">
+                                <!-- IIS pools will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <span id="iisPoolsInfo" class="text-sm text-slate-500">Mostrando 0 de 0 resultados</span>
+                        <div id="iisPoolsPagination" class="flex gap-2 hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deployments History Page -->
+            <div id="deployments" class="page-content">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Historial de Despliegues</h2>
+                        <p class="text-slate-600">Revise todos los despliegues anteriores realizados en el sistema</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                            <input id="deploymentsHistorySearch" type="text" placeholder="Buscar despliegues..." class="pl-10 pr-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-slate-900">Todos los Despliegues</h3>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-slate-500">Filtrar por:</span>
+                            <select id="deploymentsHistoryFilter" class="rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Todos los estados</option>
+                                <option>Éxito</option>
+                                <option>Fallo</option>
+                                <option>Pendiente</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-lg shadow">
+                        <table class="w-full text-sm text-left text-slate-500">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">ID</th>
+                                    <th scope="col" class="px-6 py-3">Aplicación</th>
+                                    <th scope="col" class="px-6 py-3">Fecha</th>
+                                    <th scope="col" class="px-6 py-3">Resultado</th>
+                                    <th scope="col" class="px-6 py-3">Duración</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deploymentsHistoryTable">
+                                <!-- Deployment history will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-4">
+                        <span id="deploymentsHistoryInfo" class="text-sm text-slate-500">Mostrando 0 de 0 resultados</span>
+                        <div id="deploymentsHistoryPagination" class="flex gap-2 hidden"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Configurations Page -->
+            <div id="configurations" class="page-content">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Aplicaciones</h2>
+                        <p class="text-slate-600">Administre sus archivos de aplicaciones de despliegue</p>
+                    </div>
+                    <button id="newConfigBtn" onclick="showConfigurationModal('create')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        <span>Nueva Aplicación</span>
+                    </button>
+                </div>
+                
+                <div class="card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-slate-900">Archivos de Aplicaciones</h3>
+                        <div class="flex items-center gap-2">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="configSearch" placeholder="Buscar aplicaciones..." onkeyup="searchConfigurations()" class="pl-10 pr-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-lg shadow">
+                        <table class="w-full text-sm text-left text-slate-500">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Nombre</th>
+                                    <th scope="col" class="px-6 py-3">Tipo de Despliegue</th>
+                                    <th scope="col" class="px-6 py-3">Repositorio / Ruta</th>
+                                    <th scope="col" class="px-6 py-3">Última Modificación</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="configurationsTable">
+                                <!-- Configuration files will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Paginación para Configuraciones -->
+                    <div class="flex justify-between items-center mt-4">
+                        <span id="configurationsInfo" class="text-sm text-slate-500">Mostrando 0 de 0 aplicaciones</span>
+                        <div id="configurationsPagination" class="flex gap-2 hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- Estadísticas de Configuración - Ancho Completo -->
+                <div class="bg-white rounded-lg shadow p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-slate-900 mb-4">Estadísticas de Aplicaciones</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="text-center">
+                            <div id="total-configs" class="text-3xl font-bold text-slate-900">0</div>
+                            <div class="text-sm text-slate-500">Total aplicaciones</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="active-configs" class="text-3xl font-bold text-green-600">0</div>
+                            <div class="text-sm text-slate-500">Activas</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="inactive-configs" class="text-3xl font-bold text-slate-400">0</div>
+                            <div class="text-sm text-slate-500">Inactivas</div>
+                        </div>
+                    </div>
+                    <div class="w-full">
+                        <div class="flex justify-between text-sm text-slate-500 mb-2">
+                            <span>Uso de aplicaciones</span>
+                            <span id="config-usage-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3">
+                            <div class="config-usage-bar bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-300" style="width: 0%" aria-valuenow="0"></div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </main>
+    </div>
+    
+    <!-- Deployment Animation -->
+    <div class="deploy-animation" id="deployAnimation">
+        <div class="spinner"></div>
+        <h3 class="text-xl font-semibold mt-4" id="deployAnimationText">Iniciando despliegue...</h3>
+        <div class="progress-bar mt-4">
+            <div class="progress" id="deployProgress"></div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center" id="versioningModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Gestionar Versión</h3>
+                <button id="closeVersioningModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Sitio IIS</label>
+                    <input type="text" id="versioningSiteName" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" readonly>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Versión Actual</label>
+                    <input type="text" id="currentVersion" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" readonly>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Nueva Versión</label>
+                    <select id="newVersion" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Seleccionar versión...</option>
+                        <option value="1.0">1.0</option>
+                        <option value="1.1">1.1</option>
+                        <option value="1.2">1.2</option>
+                        <option value="2.0">2.0</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelVersioningBtn" class="px-4 py-2 text-slate-600 bg-slate-200 rounded-lg hover:bg-slate-300">
+                    Cancelar
+                </button>
+                <button id="applyVersioningBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    Aplicar Cambio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deployment Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center" id="deploymentModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Nuevo Despliegue</h3>
+                <button id="closeDeploymentModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Deployment Type Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-3">Tipo de Despliegue</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="deploymentType" value="local" class="mr-3">
+                            <div>
+                                <div class="font-medium text-slate-900">Local</div>
+                                <div class="text-sm text-slate-500">Despliegue en carpeta local</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="deploymentType" value="remote" class="mr-3">
+                            <div>
+                                <div class="font-medium text-slate-900">Remoto</div>
+                                <div class="text-sm text-slate-500">Despliegue SSH remoto</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="deploymentType" value="github" class="mr-3">
+                            <div>
+                                <div class="font-medium text-slate-900">GitHub</div>
+                                <div class="text-sm text-slate-500">Hacia un repositorio GitHub</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="deploymentType" value="iis" class="mr-3">
+                            <div>
+                                <div class="font-medium text-slate-900">IIS</div>
+                                <div class="text-sm text-slate-500">Despliegue en IIS</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Configuration Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Configuración</label>
+                    <div class="flex gap-2">
+                        <select id="deploymentConfig" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Seleccionar configuración existente...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Fields -->
+                <div id="deploymentFormFields" class="space-y-4">
+                    <!-- Fields will be populated based on deployment type -->
+                </div>
+
+                <!-- Options -->
+                <div class="border-t pt-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="enableLogging" class="mr-2" checked>
+                        <span class="text-sm text-slate-700">Habilitar logging detallado</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelDeploymentBtn" class="px-4 py-2 text-slate-600 bg-slate-200 rounded-lg hover:bg-slate-300">
+                    Cancelar
+                </button>
+                <button id="startDeploymentBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    <i class="fas fa-rocket mr-1"></i>Iniciar Despliegue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deployment Progress Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center" id="deploymentProgressModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Despliegue en Progreso</h3>
+                <button id="stopDeploymentBtn" class="px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700">
+                    <i class="fas fa-stop mr-1"></i>Detener
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                        <i class="fas fa-rocket text-2xl text-blue-600 animate-pulse"></i>
+                    </div>
+                    <h4 id="deploymentProgressTitle" class="text-lg font-medium text-slate-900">Iniciando despliegue...</h4>
+                    <p id="deploymentProgressText" class="text-sm text-slate-500 mt-1">Preparando archivos...</p>
+                </div>
+                
+                <div class="w-full bg-slate-200 rounded-full h-2">
+                    <div id="deploymentProgressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                
+                <div class="text-center">
+                    <span id="deploymentProgressPercent" class="text-sm text-slate-500">0%</span>
+                </div>
+
+                <!-- Log Output -->
+                <div class="mt-4">
+                    <div class="bg-slate-900 text-green-400 p-3 rounded-lg h-32 overflow-y-auto text-xs font-mono" id="deploymentLogs">
+                        <div>Iniciando despliegue...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal (Generic) -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" id="confirmModal">
+        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Confirmar</h3>
+                <button id="closeConfirmModalBtn" class="text-slate-400 hover:text-slate-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <p id="confirmModalText" class="text-slate-700 whitespace-pre-line"></p>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelConfirmBtn" class="px-4 py-2 text-slate-600 bg-slate-200 rounded-lg hover:bg-slate-300">Cancelar</button>
+                <button id="acceptConfirmBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Removed duplicate Site Versioning Modal -->
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification bg-green-500 text-white py-3 px-5 rounded-lg shadow-lg flex items-center gap-3">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Acción completada con éxito.</span>
+    </div>
+
+    <script src="/static/js/dashboard.js?v=20250926_1" defer></script>
+</body>
+</html>

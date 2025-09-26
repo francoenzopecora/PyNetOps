@@ -1,0 +1,23 @@
+{
+  "type": "iis",
+  "repo": "git@github.com:high-quality-software/jbl-modulo-logistica.git",
+  "branch": "main",
+  "sln_file": "",
+  "build_tool": "dotnet",
+  "clean_build": true,
+  "timeout": 300,
+  "destino": {
+    "tipo": "iis"
+  },
+  "iis_site_name": "JBL-Logistica-Web",
+  "iis_port": 8084,
+  "iis_app_pool": "JBL-Logistica_pool",
+  "app_pool_name": "JBL-Logistica_pool",
+  "exclude_patterns": [
+    "*.pdb",
+    "*.xml",
+    "*.log",
+    "appsettings.Development.json",
+    "*.user"
+  ]
+}

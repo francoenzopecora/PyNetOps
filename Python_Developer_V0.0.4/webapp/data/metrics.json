@@ -1,0 +1,12 @@
+{
+  "totals": {
+    "total_deployments": 14
+  },
+  "daily": {
+    "2025-09-23": {
+      "success": 14,
+      "failure": 0
+    }
+  },
+  "last_updated": "2025-09-23T10:53:25.020486"
+}
