@@ -346,7 +346,7 @@ metrics_thread.start()
 # Add initial activity
 add_activity('system', 'Python Deployer Web Interface started', {'version': 'V0.0.4', 'python_version': platform.python_version()})
 
-# Create sample deployment activities for demo
+# Create sample deployment activities for demo (guarded)
 def create_sample_activities():
     """Create some sample activities for demonstration"""
     try:
@@ -358,16 +358,21 @@ def create_sample_activities():
             ('deployment', 'Deployment failed for Remote_Deploy_1', {'config': 'Remote_Deploy_1', 'status': 'failed', 'error': 'Connection timeout'}),
             ('config', 'Configuration Test123 deleted', {'config': 'Test123'}),
         ]
-        
         for activity_type, message, details in sample_activities:
             add_activity(activity_type, message, details)
-            
     except Exception as e:
         if logger:
             logger.error(f"Error creating sample activities: {e}")
 
-# Create sample activities
-create_sample_activities()
+# Only seed demo activities when explicitly enabled and no existing file is present
+try:
+    if os.environ.get('PYDEPLOYER_DEMO_MODE', '0') == '1':
+        activities_path = os.path.join(BASE_DIR, 'webapp', 'data', 'activities.json')
+        if not os.path.exists(activities_path):
+            create_sample_activities()
+except Exception as e:
+    if logger:
+        logger.warning(f"Demo activities seeding skipped due to error: {e}")
 
 # Simple IIS Manager class
 class IISManager:
